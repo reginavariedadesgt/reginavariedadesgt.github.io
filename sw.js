@@ -1,6 +1,6 @@
 /* Guarda la página en el teléfono: la segunda vez abre al instante y se puede hojear sin internet.
    Los productos los guarda Firebase por su cuenta. */
-const C='regina-1',CDN=/^https:\/\/(www\.gstatic\.com\/firebasejs|fonts\.gstatic\.com|fonts\.googleapis\.com)\//;
+const C='regina-3',CDN=/^https:\/\/(www\.gstatic\.com\/firebasejs|fonts\.gstatic\.com|fonts\.googleapis\.com)\//;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.add('./').catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* La página: primero la guardada y por detrás se busca una nueva. Si cambió, se le avisa */
